@@ -1,0 +1,18 @@
+default_platform(:android)
+
+platform :android do
+  desc "Compila el AAB de release"
+  lane :build do
+    gradle(task: "clean bundleRelease")
+  end
+
+  desc "Sube el APK a Firebase App Distribution para pruebas internas"
+  lane :beta do
+    gradle(task: "assembleRelease")
+    firebase_app_distribution(
+      app: ENV["FIREBASE_APP_ID"],
+      groups: "testers-logiruta",
+      release_notes: "Versión de prueba de LogiRuta Cliente"
+    )
+  end
+end
